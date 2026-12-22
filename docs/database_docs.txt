@@ -1,0 +1,51 @@
+*Mvola
+*Saving
+*Buses
+*Lunches
+*Snacks
+*Barber
+*Laundry
+
+===**===: MONEY IN ALL ACCOUNTS CAN BE WITHDRAWN AND AFFECT THE AMOUNT INTO ANOTHER ACCOUNT
+
+Mvola: money stored inside my Mvola account.
+
+Saving: money stored without any main purposes for the moment.
+
+Buses: money for my daily buses' fees.
+
+Lunches: money for my lunches at the university.
+
+Snacks: money for all kind of snacks
+
+Barber: money for my barber.
+
+Laundry: money for my weekly laundry
+
+======================================================================
+The main feature of this web app is to store money and diverge money across different accounts.
+
+======================================================================
+
+**************************DATALOGIC MODEL************************************
+Account(Id_account, Saving, Mvola, Buses, Lunches, Snacks, Barber, Laundry);
+Records(Id_record, Date_action, Description, #Id_account).
+
+**************************Data's dictionnary**********************************
+[TABLE_NAME]:
+    *ATTRIBUTES_NAME: DATA_TYPE, CONSTRAINT
+
+Account:
+    *Id_account: INT, PRIMARY KEY AUTO_INCREMENT;
+    *Saving: FLOAT, NOT NULL, DEFAULT=0;
+    *Mvola: FLOAT, NOT NULL, DEFAULT=0;
+    *Buses: FLOAT, NOT NULL, DEFAULT=0;
+    *Lunches: FLOAT, NOT NULL, DEFAULT=0;
+    *Snacks: FLOAT, NOT NULL, DEFAULT=0;
+    *Barber: FLOAT, NOT NULL, DEFAULT=0;
+    *Laundry: FLOAT, NOT NULL, DEFAULT=0.
+
+Records:
+    *Id_record: INT, PRIMARY KEY AUTO_INCREMENT;
+    *Date_action: DATE, NOT NULL;
+    *Description: TEXT, NOT NULL.
