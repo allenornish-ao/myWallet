@@ -14,6 +14,41 @@ body {
     padding: 1%;
 }
 
+/* KEYFRAMES */
+@keyframes slide-in {
+    from {
+        transform: translateY(25px);
+        opacity: 0%;
+    }
+
+    to {
+        transform: translateY(0px);
+        opacity: 100%;
+    }
+}
+
+@keyframes dialog_opening {
+    from {
+        filter: opacity(0%);
+        transform: translateY(100px);
+    }
+
+    to {
+        filter: opacity(100%);
+        transform: translateY(0px);
+    }
+}
+
+@keyframes backdrop_transition {
+    from {
+        backdrop-filter: blur(0px);
+    }
+
+    to {
+        backdrop-filter: blur(1px);
+    }
+}
+
 /* HEADER */
 header {
     display: flex;
@@ -21,6 +56,8 @@ header {
     align-items: center;
     height: 100%;
     width: 100%;
+    animation-name: slide-in;
+    animation-duration: 0.8s;
 }
 
 h1 {
@@ -35,6 +72,9 @@ main {
     justify-items: center;
     align-items: center;
     gap: 50px;
+    animation-name: slide-in;
+    animation-duration: 1s;
+    animation-delay: -0.1s;
 }
 
 /* ACCOUNT CONTAINER */
@@ -107,7 +147,7 @@ main {
 
 .action_button:hover {
     background-color: #007a33;
-    transform: scale(1.1);
+    transform: scale(1.02);
     cursor: pointer;
     transition: 0.2s;
 }
@@ -122,6 +162,9 @@ footer {
     width: 100%;
     height: 100%;
     color: #ffffff;
+    animation-name: slide-in;
+    animation-duration: 1.5s;
+    animation-delay: -0.5s;
 }
 
 /* DIALOG POSITIONNING & LAYOUT */
@@ -132,10 +175,14 @@ footer {
     align-self: center;
     border: none;
     border-radius: 10px;
+    animation-name: dialog_opening;
+    animation-duration: 0.3s;
 }
 
 #transact::backdrop {
     backdrop-filter: blur(1px);
+    animation-name: backdrop_transition;
+    animation-duration: 0.3s;
 }
 
 .layout {
@@ -145,6 +192,9 @@ footer {
     align-items: center;
     height: 100%;
     width: 100%;
+    background-color: #007a33;
+    color: #ffffff;
+    padding: 15px;
 }
 
 form {
@@ -152,12 +202,16 @@ form {
     grid-template-rows: repeat(5, 1fr);
     height: 100%;
     width: 100%;
-    padding: 5px;
 }
 
 form .button_container {
     height: 40%;
     width: 100%;
+}
+
+form .action_button:first-child:hover {
+    background-color: #66b3a1;
+    color: #000000;
 }
 
 .cancel {
