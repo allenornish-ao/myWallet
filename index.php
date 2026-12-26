@@ -100,12 +100,55 @@
             </div>
         </dialog>
 
+        <!-- HISTORY DIALOG -->
+        <dialog id="history">
+            <div class="layout">
+                <h2>HISTORY</h2>
+                <table>
+                    <tr>
+                        <th>Account</th>
+                        <th>Amount</th>
+                        <th>Description</th>
+                        <th>Date</th>
+                    </tr>
+                    <tr>
+                        <td class="deposit">Mvola</td>
+                        <td class="deposit">20000.00 Ar</td>
+                        <td>Deposit from my dad</td>
+                        <td>2026-12-20 12:25:15</td>
+                    </tr>
+                    <tr>
+                        <td class="withdraw">Reserve</td>
+                        <td class="withdraw">5000.00 Ar</td>
+                        <td>Bought 2 eggs.</td>
+                        <td>2026-12-23 07:05:15</td>
+                    </tr>
+                    <tr>
+                        <td class="transfer">
+                            <div class="td_layout">
+                                <div class="withdraw">Mvola</div> ->
+                                <div class="deposit">Cash</div>
+                            </div>
+                        </td>
+                        <td class="deposit">15000.00 Ar</td>
+                        <td>For a shopping</td>
+                        <td>2026-12-25 05:30:25</td>
+                    </tr>
+                </table>
+                <div class="button_container">
+                    <button class="action_button" onclick="document.getElementById('history').close()">Close</button>
+                </div>
+            </div>
+        </dialog>
+
         <!-- BUTTONS -->
         <div class="button_container">
             <button class="action_button" onclick="document.getElementById('transact').showModal()">
                 <strong>TRANSACT</strong>
             </button>
-            <button class="action_button"><strong>CHECK HISTORY</strong></button>
+            <button class="action_button" onclick="document.getElementById('history').showModal()">
+                <strong>CHECK HISTORY</strong>
+            </button>
         </div>
     </main>
     <footer><strong>&copy;2026 MyWallet</strong> - RAJAONARISON Allen Ornish</footer>
