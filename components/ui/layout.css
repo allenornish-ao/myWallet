@@ -206,14 +206,14 @@ footer {
 
 form {
     display: grid;
-    grid-template-rows: repeat(5, 1fr);
+    grid-template-rows: auto;
     gap: 10px;
     height: 100%;
     width: 100%;
 }
 
 form .button_container {
-    height: 40%;
+    height: 30px;
     width: 100%;
     align-self: center;
     justify-self: center;
@@ -223,6 +223,10 @@ form .action_button:first-child:hover,
 #history .action_button:hover {
     background-color: #66b3a1;
     color: #000000;
+}
+
+#transfer {
+    display: none;
 }
 
 .cancel {

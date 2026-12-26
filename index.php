@@ -6,12 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Wallet</title>
     <link rel="stylesheet" href="components/ui/layout.css">
+    <script src="components/ui/script.js"></script>
 </head>
 
 <body>
     <header>
         <h1>My Wallet</h1>
     </header>
+
     <main>
         <!-- ACCOUNTS DISPLAY -->
         <div class="account_container">
@@ -65,7 +67,7 @@
 
                     <div class="input">
                         <label for="action">Select an operation: </label>
-                        <select name="action" id="action">
+                        <select name="action" onchange="CaseTransfer()" id="action">
                             <option value="deposit">Deposit</option>
                             <option value="withdraw">Withdraw</option>
                             <option value="transfer">Transfer</option>
@@ -91,8 +93,7 @@
 
                     <div class="button_container">
                         <button class="action_button" type="submit"><strong>PROCEED</strong></button>
-                        <button class="action_button cancel" type="reset"
-                            onclick="document.getElementById('transact').close()">
+                        <button class="action_button cancel" type="reset" onclick="CloseDialog('transact')">
                             <strong>Cancel</strong>
                         </button>
                     </div>
@@ -136,22 +137,25 @@
                     </tr>
                 </table>
                 <div class="button_container">
-                    <button class="action_button" onclick="document.getElementById('history').close()">Close</button>
+                    <button class="action_button" onclick="CloseDialog('history')">Close</button>
                 </div>
             </div>
         </dialog>
 
         <!-- BUTTONS -->
         <div class="button_container">
-            <button class="action_button" onclick="document.getElementById('transact').showModal()">
+            <button class="action_button" onclick="OpenDialog('transact')">
                 <strong>TRANSACT</strong>
             </button>
-            <button class="action_button" onclick="document.getElementById('history').showModal()">
+            <button class="action_button" onclick="OpenDialog('history')">
                 <strong>CHECK HISTORY</strong>
             </button>
         </div>
     </main>
-    <footer><strong>&copy;2026 MyWallet</strong> - RAJAONARISON Allen Ornish</footer>
+
+    <footer>
+        <strong>&copy;2026 MyWallet</strong> - RAJAONARISON Allen Ornish
+    </footer>
 </body>
 
 </html>
